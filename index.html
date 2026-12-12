@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>HuWMM | Private Research Preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100dvh;
+      display: grid; place-items: center; padding: 24px;
+      background: #f4f7fa; color: #172c3c;
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    main { width: min(100%, 550px); background: #fff; border: 1px solid #dbe4ea;
+      border-radius: 16px; padding: clamp(24px, 6vw, 44px); box-shadow: 0 8px 32px #16344a0a; }
+    .eyebrow { margin: 0 0 10px; color: #587184; font-size: .78rem;
+      font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    h1 { margin: 0 0 14px; font-size: 2.5rem; line-height: 1.1; color: #244e70; letter-spacing: -.04em; }
+    p { margin: 0 0 18px; color: #4d6475; }
+    a { display: inline-block; padding: 11px 22px; border-radius: 8px;
+      color: white; background: #244e70; text-decoration: none; font-weight: 600; }
+    a:hover { background: #183d5a; }
+    a:focus-visible { outline: 3px solid #80b4de; outline-offset: 4px; }
+    .note { margin: 20px 0 0; font-size: .85rem; color: #637b8a; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Private research preview</p>
+    <h1>HuWMM</h1>
+    <p id="status" role="status" aria-live="polite">Continue to the current private research preview.</p>
+
+    <!-- UPDATE ONLY THE href BELOW when the tunnel URL changes. -->
+    <a id="preview-link" href="https://wishing-disc-venture-ought.trycloudflare.com/" rel="noreferrer">Open private preview &rarr;</a>
+
+    <p class="note">If the preview is temporarily unavailable, return to this page and try again later.</p>
+  </main>
+  <script>
+    (() => {
+      const link = document.getElementById("preview-link");
+      const status = document.getElementById("status");
+      // Do not redirect again when visitors return with the Back button.
+      const attempted = history.state && history.state.huwmmGatewayAttempt;
+      const navigation = performance.getEntriesByType?.("navigation")?.[0];
+      if (attempted === link.href || navigation?.type === "back_forward") return;
+
+      status.textContent = "Opening the private research preview…";
+      let timer = null;
+      const remember = () => {
+        if (timer !== null) clearTimeout(timer);
+        try {
+          history.replaceState({ ...(history.state || {}), huwmmGatewayAttempt: link.href }, "");
+        } catch (_) { /* Manual link remains available. */ }
+        status.textContent = "Continue to the current private research preview.";
+      };
+      link.addEventListener("click", remember);
+      window.addEventListener("pagehide", () => clearTimeout(timer));
+      timer = window.setTimeout(() => {
+        remember();
+        window.location.assign(link.href);
+      }, 650);
+    })();
+  </script>
+</body>
+</html>
