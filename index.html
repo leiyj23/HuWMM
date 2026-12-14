@@ -17,10 +17,10 @@
   <meta name="description" content="HuWMM couples video with human motion and camera dynamics. Explore synchronized reconstructions, rolling forecasts and two ways of generating the next frames.">
   <link rel="preload" href="media/hero-world-poster.jpg" as="image">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="paper.css?v=ca8834cd2bc0">
   <script defer src="media-index.js"></script>
   <script defer src="site-data.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=9fda8aa1f906"></script>
   <script defer src="figures.js"></script>
 </head>
 <body>
@@ -48,6 +48,7 @@
       </div>
       <button id="ambient" type="button" aria-label="Pause background video"></button>
     </header>
+    <p class="abstract" aria-label="Abstract"><strong>HuWMM</strong> treats 3D human motion as both a prediction target and a condition for visual generation. It unifies motion reconstruction and forecasting from egocentric and exocentric video with joint video–motion generation. On our <span>Ego-Exo4D</span> reconstruction benchmark, HuWMM reduces world-space joint error by <b>11.2%</b> over FlowHMR + VGGT. We further demonstrate <span>human-to-humanoid</span> motion transfer by retargeting reconstructed human motion to a <b>Unitree G1</b> model.</p>
     <div class="wrap opening">
       <div class="opening-bar">
         <div id="lead-tabs" class="segments" role="tablist" aria-label="Featured results"></div>
@@ -65,9 +66,11 @@
             <a class="jump" id="go-joint" href="#method">Explore all four tasks <span>↓</span></a>
           </figcaption>
           <div id="duet-pair">
-            <div class="outputs">
-              <div><h3>Joint generation</h3><p><b>Predicted</b> body &amp; camera</p></div>
-              <div><h3>Motion-conditioned video</h3><p><b>Given</b> body &amp; camera</p></div>
+            <div class="pair-heading">
+              <div class="outputs">
+                <div><h3>Joint generation</h3><p><b>Predicted</b> body &amp; camera</p></div>
+                <div><h3>Motion-conditioned video</h3><p><b>Given</b> body &amp; camera</p></div>
+              </div>
             </div>
             <div id="paired-film"></div>
             <div class="duet-captions" aria-hidden="true"><span>Human motion</span><span>Camera path</span><span>Human motion</span><span>Camera path</span></div>
