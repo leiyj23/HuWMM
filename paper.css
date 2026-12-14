@@ -896,7 +896,3 @@ em.v{color:var(--green)}em.h{color:var(--body)}em.c{color:var(--camera)}
 }
 @media(prefers-reduced-motion:reduce){#quantitative .q-scroll .q-num,#quantitative .q-locate{transition:none}}
 
-
-.time-cell.observation{display:grid;place-items:center;text-align:center}
-.time-cell.observation small{position:static;background:none;font-size:inherit;line-height:1.2}
-.case-tabs img[src$="result-tea-poster.jpg"],.atlas-tabs img[src$="result-tea-poster.jpg"]{object-fit:contain}

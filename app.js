@@ -402,23 +402,20 @@
     for(const [j,mod] of mods.entries()){
       const name=E('span','modality');name.append(E('i','mod-dot '+mod[1]),document.createTextNode(mod[0]));board.append(name);
       const past=E('div','time-cell');
-      const observedOnly=j===0 && (d.id==='re'||d.id==='fc');
-      if(observedOnly){
-        past.classList.add('observation');
-        past.append(E('small','','Observed RGB'));
-      }else{
-        const disp=E('div','cell-visual');disp.append(image('cell-'+d.id+'-past-'+mod[2],d.past[j]+' '+mod[0]));
-        past.append(disp,E('small','',d.past[j]));
-      }
-      board.append(past,E("span","blank"));
+      const disp=E('div','cell-visual');disp.append(image('cell-'+d.id+'-past-'+mod[2],d.past[j]+' '+mod[0]));
+      past.append(disp,E('small','',d.past[j]));board.append(past,E("span","blank"));
       const useRecon=d.id==='re'&&j===0, showGiven=d.id==='co'&&j>0;
       const right=E('div','time-cell'+(useRecon||showGiven?'':(d.right[j]==='Not read'?' none':' target')));
-      if(useRecon)right.classList.add('observation');
+      if(useRecon){
+        const frame=E('div','cell-visual');
+        frame.append(image('cell-re-present-rgb','Observed RGB'));
+        right.append(frame);
+      }
       if(showGiven){
         const f=clip('cell-co-future-'+mod[2],d.right[j]+' '+mod[0]);
         if(f){right.append(f.v);taskPeers.push(f);}
       }
-      right.append(E('small','',useRecon?'Observed RGB':d.right[j]==='Generated target'?'Generate':d.right[j]==='Not read'?'Not observed':d.right[j]));
+      right.append(E('small','',d.right[j]==='Generated target'?'Generate':d.right[j]==='Not read'?'Not observed':d.right[j]));
       const highlight=()=>{
         board.dataset.row=String(j);
         $('flow').classList.add('isolating');
