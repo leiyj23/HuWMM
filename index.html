@@ -3,66 +3,310 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="referrer" content="no-referrer">
-  <title>HuWMM | Private Research Preview</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; min-height: 100dvh;
-      display: grid; place-items: center; padding: 24px;
-      background: #f4f7fa; color: #172c3c;
-      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-    }
-    main { width: min(100%, 550px); background: #fff; border: 1px solid #dbe4ea;
-      border-radius: 16px; padding: clamp(24px, 6vw, 44px); box-shadow: 0 8px 32px #16344a0a; }
-    .eyebrow { margin: 0 0 10px; color: #587184; font-size: .78rem;
-      font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
-    h1 { margin: 0 0 14px; font-size: 2.5rem; line-height: 1.1; color: #244e70; letter-spacing: -.04em; }
-    p { margin: 0 0 18px; color: #4d6475; }
-    a { display: inline-block; padding: 11px 22px; border-radius: 8px;
-      color: white; background: #244e70; text-decoration: none; font-weight: 600; }
-    a:hover { background: #183d5a; }
-    a:focus-visible { outline: 3px solid #80b4de; outline-offset: 4px; }
-    .note { margin: 20px 0 0; font-size: .85rem; color: #637b8a; }
-  </style>
+  <meta name="color-scheme" content="light">
+  <title>HuWMM: Coupling Video and Human Motion for Causal World Modeling</title>
+  <link rel="icon" href="data:,">
+  <link rel="canonical" href="https://leiyj23.github.io/HuWMM/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://leiyj23.github.io/HuWMM/">
+  <meta property="og:title" content="HuWMM: Coupling Video and Human Motion for Causal World Modeling">
+  <meta property="og:description" content="HuWMM couples video with human motion and camera dynamics. Explore synchronized reconstructions, rolling forecasts and two ways of generating the next frames.">
+  <meta property="og:image" content="https://leiyj23.github.io/HuWMM/media/paired-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="media/font-inter.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="description" content="HuWMM couples video with human motion and camera dynamics. Explore synchronized reconstructions, rolling forecasts and two ways of generating the next frames.">
+  <link rel="preload" href="media/hero-world-poster.jpg" as="image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="media-index.js"></script>
+  <script defer src="site-data.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="figures.js"></script>
 </head>
 <body>
-  <main>
-    <p class="eyebrow">Private research preview</p>
-    <h1>HuWMM</h1>
-    <p id="status" role="status" aria-live="polite">Continue to the current private research preview.</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="read-track" aria-hidden="true"><div id="read-progress"></div></div>
+  <div class="nav-position">
+    <nav id="nav" class="nav" aria-label="On this page">
+      <div class="nav-inner">
+        <a class="wordmark" href="#overview">HuWMM</a>
+        <div id="nav-links" class="nav-links">
+          <span aria-hidden="true" class="slider"></span>
+          <a href="#overview">Overview</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#results">Results</a><a href="#data">Data</a><a href="#outlook">Outlook</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <main id="main">
+    <header class="hero" id="overview">
+      <div id="hero-backdrop" class="hero-backdrop" aria-hidden="true"></div>
+      <div class="wrap hero-content">
+        <h1><span class="hero-line"><span class="brand">HuWMM:</span> Coupling Video and Human Motion</span> <span class="hero-line">for Causal World Modeling</span></h1>
+        <div class="authors"><span>Yijia Lei<sup>*</sup></span><span>Ehsan Adeli<sup>†</sup></span></div>
+        <p class="affiliation">Stanford University</p>
+        <p class="author-note">* Co-first author · † Corresponding author · Additional co-authors to be finalized</p>
+      </div>
+      <button id="ambient" type="button" aria-label="Pause background video"></button>
+    </header>
+    <div class="wrap opening">
+      <div class="opening-bar">
+        <div id="lead-tabs" class="segments" role="tablist" aria-label="Featured results"></div>
+        
+      </div>
+      <div id="lead-panel" role="tabpanel">
+        <figure class="duet" id="duet">
+          <figcaption class="duet-story">
+            <h2>Predict motion. <br>Or condition on it.</h2>
+            <p>Start from the same video and motion history. Predict how the body, camera and view will move together, or supply the motion to guide the video.</p>
+            <div class="past">
+              <img src="media/cell-jo-past-rgb.jpg" width="504" height="166" alt="Three observations from the shared video history">
+              <div><strong>Observed history</strong><span>Time →</span></div>
+            </div>
+            <a class="jump" id="go-joint" href="#method">Explore all four tasks <span>↓</span></a>
+          </figcaption>
+          <div id="duet-pair">
+            <div class="outputs">
+              <div><h3>Joint generation</h3><p><b>Predicted</b> body &amp; camera</p></div>
+              <div><h3>Motion-conditioned video</h3><p><b>Given</b> body &amp; camera</p></div>
+            </div>
+            <div id="paired-film"></div>
+            <div class="duet-captions" aria-hidden="true"><span>Human motion</span><span>Camera path</span><span>Human motion</span><span>Camera path</span></div>
+            <div id="pair-time"></div>
+          </div>
+        </figure>
+        <div class="teasers" id="first-motion" hidden>
+          <div class="duet-story">
+            <h2>From pixels <br>to movement.</h2>
+            <p>Recover a player’s pose from the view they see. Or watch someone lift a box and predict how they’ll move next.</p>
+            <div class="teaser-end"><span><i class="swatch gray"></i>Reference</span><span><i class="swatch blue"></i>Generated</span></div>
+            <a class="jump" href="#results">Explore all sequences <span>↓</span></a>
+          </div>
+      <div class="teaser-grid">
+        <section class="teaser-group" aria-label="Egocentric Basketball teaser"><a href="#results" data-example="basketball" aria-label="View the basketball reconstruction at this instant">
+          <div class="teaser-heading"><span>Egocentric</span><span>Basketball · Ego-Exo4D</span></div>
+          <div class="teaser-pair">
+            <figure><div class="teaser-media" data-image="teaser-a-rgb" data-alt="Observed first-person basketball at the reconstructed time"></div><figcaption>Observed RGB</figcaption></figure>
+            <figure><div class="teaser-media" data-image="teaser-a-motion" data-alt="Gray reference and blue reconstruction, same world frame"></div><figcaption>World-space reconstruction</figcaption></figure>
+          </div></a>
+        </section>
+        <section class="teaser-group" aria-label="Exocentric Handling boxes teaser"><a href="#results" data-example="boxes" aria-label="View box handling at the selected instant">
+          <div class="teaser-heading"><span>Exocentric</span><span>Handling boxes · RoboMoCap</span></div>
+          <div class="teaser-pair">
+            <figure><div class="teaser-media" data-image="teaser-b-rgb" data-alt="Observed box handling at the rolling forecast time"></div><figcaption>Observed RGB</figcaption></figure>
+            <figure><div class="teaser-media" data-image="teaser-b-motion" data-alt="Gray reference and blue rolling forecast, same world frame"></div><figcaption>Rolling motion forecast</figcaption></figure>
+          </div></a>
+        </section>
+      </div>
 
-    <!-- UPDATE ONLY THE href BELOW when the tunnel URL changes. -->
-    <a id="preview-link" href="https://wishing-disc-venture-ought.trycloudflare.com/" rel="noreferrer">Open private preview &rarr;</a>
+        </div>
+      </div>
+    </div>
+    <section class="section band cool" id="motivation">
+      <div class="wrap">
+        <header class="split reveal">
+          <div><p class="kicker">01 <span>/</span> Motivation</p><h2>What moves when <br>the view changes?</h2></div>
+          <p>Look up at the hoop. The court tilts in the image even though the floor stays level. An egocentric video mixes the player’s movement with the camera’s, and leaves much of the body out of frame.</p>
+        </header>
+        <div class="study-top reveal">
+          <div><strong>One basketball shot</strong><span>Ego-Exo4D</span></div>
+          <div id="shot-tabs" class="segments" role="tablist" aria-label="View the shot over time or in space"></div>
+        </div>
+        <div id="shot-panel" role="tabpanel">
+        <figure id="figure1" class="figure reveal">
+          <div id="mot-tracks" class="triple separate">
+            <article class="view-panel">
+              <header><span><i class="mod-dot video"></i>First-person video</span><small>Observed</small></header>
+              <div class="view-media" id="mot-rgb"></div>
+              <p>Watch the ball leave the player’s hands.</p>
+            </article>
+            <article class="view-panel">
+              <header><span><i class="mod-dot human"></i>World-space body</span><small>Ground truth</small></header>
+              <div class="view-media" id="mot-body"></div>
+              <p>Follow the reach through the legs and torso.</p>
+            </article>
+            <article class="view-panel">
+              <header><span><i class="mod-dot camera"></i>Wearable camera</span><small>Tracked pose</small></header>
+              <div class="view-media" id="mot-camera"></div>
+              <p>The frustum traces the changing viewpoint.</p>
+            </article>
+          </div>
+          <div id="mot-controls" class="shared-player" aria-label="Figure 1 shared timeline"></div>
+          <figcaption class="shot-links">
+            <button type="button" data-shot="0.05">Gather</button>
+            <button type="button" data-shot="0.305">Release</button>
+            <button type="button" data-shot="2.405">Reach for the ball</button>
+            <a class="jump" href="#results" id="same-time">See the reconstruction at this instant <span>↓</span></a>
+          </figcaption>
+        </figure>
+        <figure id="clock-figure" class="figure clock-figure" hidden>
+          
+          <div class="clock-sub"><strong><b class="letter">A</b> Video</strong><span>Appearance over time</span></div>
+          <div class="triple clock-frames">
+            <figure><div data-image="clock-rgb-1" data-alt="Recorded first time step"></div><figcaption>t<sub>1</sub></figcaption></figure>
+            <figure><div data-image="clock-rgb-2" data-alt="Recorded second time step"></div><figcaption>t<sub>2</sub></figcaption></figure>
+            <figure><div data-image="clock-rgb-3" data-alt="Recorded third time step"></div><figcaption>t<sub>3</sub></figcaption></figure>
+          </div>
+          <div class="clock-sub"><strong><b class="letter">B</b> Physical state</strong><span>Motion in a shared world frame</span></div>
+          <div class="clock-world" data-image="clock-world" data-alt="Three synchronized ground-truth poses and camera frusta in one perspective world frame"></div>
+          <figcaption class="clock-legend"><span><i class="mod-dot human"></i>Human</span><span><i class="mod-dot camera"></i>Ego camera</span><span><i class="line-root"></i>Root path</span><span>Choose a frame to trace the movement.</span></figcaption>
+        </figure>
+        </div>
+      </div>
+    </section>
 
-    <p class="note">If the preview is temporarily unavailable, return to this page and try again later.</p>
+    <section class="section band" id="method">
+      <div class="wrap">
+        <header class="split reveal">
+          <div><p class="kicker">02 <span>/</span> Method</p><h2>Beyond predicting <br>pixels.</h2></div>
+          <p>The pixels in a video change as people move, the camera turns and the scene evolves. HuWMM models <em class="h">human motion</em> and <em class="c">camera dynamics</em> as continuous states in world space alongside <em class="v">video</em>.</p>
+        </header>
+        <div class="method-thesis reveal">
+          <h3>Motion as a target and a condition.</h3>
+          <p>On a shared causal timeline, HuWMM can recover physical states from video or forecast them from the past. During video generation, the same states can be generated jointly with the frames or supplied as controls.</p>
+        </div>
+        <div id="task-tabs" class="segments task-tabs reveal" role="tablist" aria-label="Generation task"></div>
+        <figure id="figure2" class="figure method-figure reveal" role="tabpanel" tabindex="0">
+          <header class="task-caption">
+            <div><h3 id="task-title"></h3><p id="task-description"></p></div>
+            <span class="param"><b>7.15B</b> parameters in the joint model</span>
+          </header>
+          <div class="method-grid">
+            <div class="method-col observations">
+              <div class="input-diagram">
+                <div id="task-input" class="time-grid"></div>
+                <svg id="flow" viewBox="0 0 142 300" preserveAspectRatio="none" aria-label="Links between the three modalities across time" role="img">
+                  <path d="M71 0V300" class="query-line"/>
+                  <g id="flow-links"></g><g id="flow-states"></g>
+                </svg>
+              </div>
+              <div class="line-legend"><span><i></i>Given</span><span><i class="dash"></i>Generated</span><span><i class="dot"></i>Unobserved</span></div>
+            </div>
+            <div class="method-col targets">
+
+              <div class="targets-stack" id="task-output"></div>
+            </div>
+          </div>
+          <figcaption class="task-footer"><span id="task-note"></span><a class="jump" href="#duet" id="task-go">Compare both modes ↑</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section band cool" id="results">
+      <div class="wrap">
+        <header class="split results-heading reveal">
+          <div><p class="kicker">03 <span>/</span> Results</p><h2>Reconstruct the present. <br>Forecast the next move.</h2></div>
+          <p>Each example uses a single egocentric or exocentric video. Reconstruction follows the observed action. Rolling forecasts predict the next movement, then update as new observations arrive.</p>
+        </header>
+        <div class="picker"><div id="view-tabs" class="segments view-tabs reveal" role="tablist" aria-label="Viewpoint"></div>
+          <div id="case-tabs" class="segments case-tabs" role="tablist" aria-label="Sequence"></div>
+        </div>
+        <div id="view-panel" class="reveal" role="tabpanel" tabindex="0">
+          <figure id="result-figure" class="figure result-figure" role="tabpanel" tabindex="0">
+            <header class="figure-title result-title"><div><h3 id="result-title"></h3></div>
+              <div class="compare-key"><span><i class="swatch gray"></i>Reference</span><span><i class="swatch blue"></i>Generated</span></div>
+            </header>
+            <div class="triple cap-labels"><span>Observed RGB</span><span>Reconstruction</span><span>Rolling forecast</span></div>
+            <div id="results-player"></div>
+            <div id="keyframes" class="keyframes" aria-label="Video keyframe navigation"></div>
+            <div class="result-follow"><a href="#outlook" class="jump" id="to-robot">Follow the reconstruction to G1 ↓</a></div>
+          </figure>
+        </div>
+        <div id="quantitative" class="figure reveal" role="group" aria-labelledby="quant-title">
+          <div class="q-top"><h3 id="quant-title">Quantitative results</h3>
+            <div class="q-legend"><b>Best</b><span class="runner">Second best</span></div>
+          </div>
+          <p class="q-intro">Selected comparisons on our human motion reconstruction benchmarks.</p>
+          <div class="segments" id="quant-tabs" role="tablist" aria-label="Reconstruction setting"></div>
+          <div id="quant-panel" role="tabpanel" tabindex="0">
+            <div class="q-stack"><article class="q-study study-0">
+    <div class="q-text"><h4 id="q0title">World-space human motion reconstruction on Ego-Exo4D</h4><p>HuWMM reduces world-space joint reconstruction error by <button class="q-locate" type="button" aria-label="11.2% reduction in World MPJPE. Highlight FlowHMR + VGGT 227.25 mm, HuWMM 201.91 mm" aria-pressed="false" aria-controls="q0col2" data-col="2" data-row="2" title="Compare FlowHMR + VGGT 227.25 mm, HuWMM 201.91 mm">11.2%</button> compared with offline <span class="q-term">FlowHMR + VGGT on Ego-Exo4D.</span></p></div>
+    <div class="q-scroll" role="region" aria-labelledby="q0title" tabindex="0">
+      <table aria-labelledby="q0title" style="--count:5">
+        <colgroup><col class="q-method"></colgroup><colgroup span="5"></colgroup>
+        <thead><tr><th scope="col">Method</th><th scope="col" id="q0col0"><button class="metric" type="button" aria-describedby="q0def0"><span>Root ADE</span><small>mm ↓</small></button><span class="q-sr" id="q0def0">Mean root position error (mm). Lower is better.</span></th><th scope="col" id="q0col1"><button class="metric" type="button" aria-describedby="q0def1"><span>Root FDE</span><small>mm ↓</small></button><span class="q-sr" id="q0def1">Final root position error (mm). Lower is better.</span></th><th scope="col" id="q0col2"><button class="metric" type="button" aria-describedby="q0def2"><span>World MPJPE</span><small>mm ↓</small></button><span class="q-sr" id="q0def2">Mean joint position error in world space (mm). Lower is better.</span></th><th scope="col" id="q0col3"><button class="metric" type="button" aria-describedby="q0def3"><span>Local MPJPE</span><small>mm ↓</small></button><span class="q-sr" id="q0def3">Mean joint position error relative to the body (mm). Lower is better.</span></th><th scope="col" id="q0col4"><button class="metric" type="button" aria-describedby="q0def4"><span>World Wrist</span><small>mm ↓</small></button><span class="q-sr" id="q0def4">Mean wrist position error in world space (mm). Lower is better.</span></th></tr></thead>
+        <tbody><tr class=""><th scope="row" id="q0row0">GEM-SMPL</th><td headers="q0row0 q0col0"><span class="q-num">239.09</span></td><td headers="q0row0 q0col1"><span class="q-num">370.10</span></td><td headers="q0row0 q0col2"><span class="q-num">279.81</span></td><td headers="q0row0 q0col3"><span class="q-num"><span class="runner">76.21</span></span></td><td headers="q0row0 q0col4"><span class="q-num">319.58</span></td></tr>
+<tr class=""><th scope="row" id="q0row1">FlowHMR-Base<wbr> + VGGT</th><td headers="q0row1 q0col0"><span class="q-num">190.61</span></td><td headers="q0row1 q0col1"><span class="q-num">269.95</span></td><td headers="q0row1 q0col2"><span class="q-num">242.60</span></td><td headers="q0row1 q0col3"><span class="q-num">97.20</span></td><td headers="q0row1 q0col4"><span class="q-num">299.11</span></td></tr>
+<tr class=""><th scope="row" id="q0row2">FlowHMR<wbr> + VGGT</th><td headers="q0row2 q0col0"><span class="q-num"><span class="runner">180.50</span></span></td><td headers="q0row2 q0col1"><span class="q-num"><span class="runner">257.53</span></span></td><td headers="q0row2 q0col2"><span class="q-num"><span class="runner">227.25</span></span></td><td headers="q0row2 q0col3"><span class="q-num">79.46</span></td><td headers="q0row2 q0col4"><span class="q-num"><span class="runner">282.78</span></span></td></tr>
+<tr class="ours"><th scope="row" id="q0row3">HuWMM <span>(Ours)</span></th><td headers="q0row3 q0col0"><span class="q-num"><strong>163.15</strong></span></td><td headers="q0row3 q0col1"><span class="q-num"><strong>253.31</strong></span></td><td headers="q0row3 q0col2"><span class="q-num"><strong>201.91</strong></span></td><td headers="q0row3 q0col3"><span class="q-num"><strong>62.43</strong></span></td><td headers="q0row3 q0col4"><span class="q-num"><strong>244.12</strong></span></td></tr></tbody>
+      </table>
+    </div>
+   </article><article class="q-study study-1" inert aria-hidden="true">
+    <div class="q-text"><h4 id="q1title">Articulated human motion reconstruction across datasets</h4><p>HuWMM achieves lower local joint and wrist errors on both datasets, reducing wrist error on <span class="q-term">Ego-Exo4D</span> by <button class="q-locate" type="button" aria-label="13.1% reduction in Ego-Exo4D local wrist error. Highlight GEM-SMPL 148.69 mm, HuWMM 129.23 mm" aria-pressed="false" aria-controls="q1col1" data-col="1" data-row="0" title="Compare GEM-SMPL 148.69 mm, HuWMM 129.23 mm">13.1%</button> relative to GEM-SMPL.</p></div>
+    <div class="q-scroll" role="region" aria-labelledby="q1title" tabindex="0">
+      <table aria-labelledby="q1title" style="--count:4">
+        <colgroup><col class="q-method"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+        <thead><tr><th scope="col" rowspan="2">Method</th><th id="q1left" colspan="2" scope="colgroup">Ego-Exo4D</th><th id="q1right" colspan="2" scope="colgroup">RoboMoCap</th></tr><tr><th scope="col" id="q1col0"><button class="metric" type="button" aria-describedby="q1def0"><span>Local MPJPE</span><small>mm ↓</small></button><span class="q-sr" id="q1def0">Mean joint position error relative to the body (mm). Lower is better.</span></th><th scope="col" id="q1col1"><button class="metric" type="button" aria-describedby="q1def1"><span>Local Wrist</span><small>mm ↓</small></button><span class="q-sr" id="q1def1">Mean wrist position error relative to the body (mm). Lower is better.</span></th><th scope="col" id="q1col2"><button class="metric" type="button" aria-describedby="q1def2"><span>Local MPJPE</span><small>mm ↓</small></button><span class="q-sr" id="q1def2">Mean joint position error relative to the body (mm). Lower is better.</span></th><th scope="col" id="q1col3"><button class="metric" type="button" aria-describedby="q1def3"><span>Local Wrist</span><small>mm ↓</small></button><span class="q-sr" id="q1def3">Mean wrist position error relative to the body (mm). Lower is better.</span></th></tr></thead>
+        <tbody><tr class=""><th scope="row" id="q1row0">GEM-SMPL</th><td headers="q1row0 q1left q1col0"><span class="q-num"><span class="runner">76.21</span></span></td><td headers="q1row0 q1left q1col1"><span class="q-num"><span class="runner">148.69</span></span></td><td headers="q1row0 q1right q1col2"><span class="q-num"><span class="runner">60.19</span></span></td><td headers="q1row0 q1right q1col3"><span class="q-num">99.05</span></td></tr>
+<tr class=""><th scope="row" id="q1row1">FlowHMR-Base<wbr> + VGGT</th><td headers="q1row1 q1left q1col0"><span class="q-num">97.20</span></td><td headers="q1row1 q1left q1col1"><span class="q-num">180.84</span></td><td headers="q1row1 q1right q1col2"><span class="q-num">63.59</span></td><td headers="q1row1 q1right q1col3"><span class="q-num">114.47</span></td></tr>
+<tr class=""><th scope="row" id="q1row2">FlowHMR<wbr> + VGGT</th><td headers="q1row2 q1left q1col0"><span class="q-num">79.46</span></td><td headers="q1row2 q1left q1col1"><span class="q-num">158.42</span></td><td headers="q1row2 q1right q1col2"><span class="q-num">62.35</span></td><td headers="q1row2 q1right q1col3"><span class="q-num"><span class="runner">96.99</span></span></td></tr>
+<tr class="ours"><th scope="row" id="q1row3">HuWMM <span>(Ours)</span></th><td headers="q1row3 q1left q1col0"><span class="q-num"><strong>62.43</strong></span></td><td headers="q1row3 q1left q1col1"><span class="q-num"><strong>129.23</strong></span></td><td headers="q1row3 q1right q1col2"><span class="q-num"><strong>58.13</strong></span></td><td headers="q1row3 q1right q1col3"><span class="q-num"><strong>88.34</strong></span></td></tr></tbody>
+      </table>
+    </div>
+   </article><article class="q-study study-2" inert aria-hidden="true">
+    <div class="q-text"><h4 id="q2title">Context-conditioned human motion reconstruction</h4><p>Given ground-truth motion history and current visual observations, HuWMM reduces world-space joint error by <button class="q-locate" type="button" aria-label="59.5% reduction in World MPJPE. Highlight FlowHMR + VGGT 108.19 mm, HuWMM 43.80 mm" aria-pressed="false" aria-controls="q2col2" data-col="2" data-row="3" title="Compare FlowHMR + VGGT 108.19 mm, HuWMM 43.80 mm">59.5%</button> compared with <span class="q-term">FlowHMR + VGGT on Ego-Exo4D.</span></p></div>
+    <div class="q-scroll" role="region" aria-labelledby="q2title" tabindex="0">
+      <table aria-labelledby="q2title" aria-describedby="q-calibration" style="--count:6">
+        <colgroup><col class="q-method"></colgroup><colgroup span="6"></colgroup>
+        <thead><tr><th scope="col">Method</th><th scope="col" id="q2col0"><button class="metric" type="button" aria-describedby="q2def0"><span>Root ADE</span><small>mm ↓</small></button><span class="q-sr" id="q2def0">Mean root position error (mm). Lower is better.</span></th><th scope="col" id="q2col1"><button class="metric" type="button" aria-describedby="q2def1"><span>Root FDE</span><small>mm ↓</small></button><span class="q-sr" id="q2def1">Final root position error (mm). Lower is better.</span></th><th scope="col" id="q2col2"><button class="metric" type="button" aria-describedby="q2def2"><span>World MPJPE</span><small>mm ↓</small></button><span class="q-sr" id="q2def2">Mean joint position error in world space (mm). Lower is better.</span></th><th scope="col" id="q2col3"><button class="metric" type="button" aria-describedby="q2def3"><span>Local MPJPE</span><small>mm ↓</small></button><span class="q-sr" id="q2def3">Mean joint position error relative to the body (mm). Lower is better.</span></th><th scope="col" id="q2col4"><button class="metric" type="button" aria-describedby="q2def4"><span>Heading</span><small>° ↓</small></button><span class="q-sr" id="q2def4">Head direction error in degrees (°). Lower is better.</span></th><th scope="col" id="q2col5"><button class="metric" type="button" aria-describedby="q2def5"><span>Wrist</span><small>mm ↓</small></button><span class="q-sr" id="q2def5">Mean wrist position error relative to the body (mm). Lower is better.</span></th></tr></thead>
+        <tbody><tr class=""><th scope="row" id="q2row0">UniEgoMotion</th><td headers="q2row0 q2col0"><span class="q-num">150.34</span></td><td headers="q2row0 q2col1"><span class="q-num">256.16</span></td><td headers="q2row0 q2col2"><span class="q-num">235.67</span></td><td headers="q2row0 q2col3"><span class="q-num">128.00</span></td><td headers="q2row0 q2col4"><span class="q-num">34.77</span></td><td headers="q2row0 q2col5"><span class="q-num">300.23</span></td></tr>
+<tr class=""><th scope="row" id="q2row1">GEM-SMPL</th><td headers="q2row1 q2col0"><span class="q-num">86.65</span></td><td headers="q2row1 q2col1"><span class="q-num">138.11</span></td><td headers="q2row1 q2col2"><span class="q-num">146.86</span></td><td headers="q2row1 q2col3"><span class="q-num">86.06</span></td><td headers="q2row1 q2col4"><span class="q-num">30.75</span></td><td headers="q2row1 q2col5"><span class="q-num">158.57</span></td></tr>
+<tr class=""><th scope="row" id="q2row2">FlowHMR-Base<wbr> + VGGT</th><td headers="q2row2 q2col0"><span class="q-num">79.91</span></td><td headers="q2row2 q2col1"><span class="q-num">128.74</span></td><td headers="q2row2 q2col2"><span class="q-num">135.68</span></td><td headers="q2row2 q2col3"><span class="q-num">79.10</span></td><td headers="q2row2 q2col4"><span class="q-num">24.09</span></td><td headers="q2row2 q2col5"><span class="q-num">170.02</span></td></tr>
+<tr class=""><th scope="row" id="q2row3">FlowHMR<wbr> + VGGT</th><td headers="q2row3 q2col0"><span class="q-num">60.41</span></td><td headers="q2row3 q2col1"><span class="q-num">99.75</span></td><td headers="q2row3 q2col2"><span class="q-num">108.19</span></td><td headers="q2row3 q2col3"><span class="q-num">66.18</span></td><td headers="q2row3 q2col4"><span class="q-num">20.14</span></td><td headers="q2row3 q2col5"><span class="q-num">152.72</span></td></tr>
+<tr class="calibrated"><th scope="row" id="q2row4">FlowHMR-Base<wbr> + GT&nbsp;Camera</th><td headers="q2row4 q2col0"><span class="q-num">78.01</span></td><td headers="q2row4 q2col1"><span class="q-num">125.27</span></td><td headers="q2row4 q2col2"><span class="q-num">133.78</span></td><td headers="q2row4 q2col3"><span class="q-num">78.92</span></td><td headers="q2row4 q2col4"><span class="q-num">23.59</span></td><td headers="q2row4 q2col5"><span class="q-num">169.18</span></td></tr>
+<tr class=""><th scope="row" id="q2row5">FlowHMR<wbr> + GT&nbsp;Camera</th><td headers="q2row5 q2col0"><span class="q-num"><span class="runner">58.64</span></span></td><td headers="q2row5 q2col1"><span class="q-num"><span class="runner">96.95</span></span></td><td headers="q2row5 q2col2"><span class="q-num"><span class="runner">106.13</span></span></td><td headers="q2row5 q2col3"><span class="q-num"><span class="runner">65.70</span></span></td><td headers="q2row5 q2col4"><span class="q-num"><span class="runner">19.76</span></span></td><td headers="q2row5 q2col5"><span class="q-num"><span class="runner">151.00</span></span></td></tr>
+<tr class="ours"><th scope="row" id="q2row6">HuWMM <span>(Ours)</span></th><td headers="q2row6 q2col0"><span class="q-num"><strong>27.13</strong></span></td><td headers="q2row6 q2col1"><span class="q-num"><strong>43.03</strong></span></td><td headers="q2row6 q2col2"><span class="q-num"><strong>43.80</strong></span></td><td headers="q2row6 q2col3"><span class="q-num"><strong>31.70</strong></span></td><td headers="q2row6 q2col4"><span class="q-num"><strong>11.97</strong></span></td><td headers="q2row6 q2col5"><span class="q-num"><strong>75.09</strong></span></td></tr></tbody>
+      </table>
+    </div>
+   </article></div>
+            <div class="q-foot">
+              <small id="q-calibration"></small>
+              <div class="q-pager" hidden>
+                <button aria-label="Previous metrics" type="button">←</button>
+                <span aria-live="polite"></span>
+                <button aria-label="Next metrics" type="button">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="data">
+      <div class="wrap">
+        <header class="split data-heading reveal">
+          <div><p class="kicker">04 <span>/</span> Data</p><h2>Learning from human <br>motion at scale.</h2></div>
+          <p>From court sports to tabletop work, wearable views reveal what people see while external views show how they move. Explore the activities and capture settings of six source datasets.</p>
+        </header>
+        <div class="stats reveal" aria-label="Project data">
+          <div><strong>1,448 <small>h</small></strong><b>Augmented view-hours</b></div>
+          <div><strong>2.18M</strong><b>Training windows</b></div>
+          <div><strong>6</strong><b>Data sources</b></div>
+        </div>
+        <figure id="source-atlas" class="figure atlas reveal">
+          <header class="figure-title"><div><h3>Source atlas</h3></div></header>
+          <div id="atlas-tabs" class="segments atlas-tabs" role="tablist" aria-label="Data sources"></div>
+          <div id="atlas-panel" class="atlas-panel" role="tabpanel" tabindex="0"></div>
+          <figcaption id="atlas-links" class="atlas-links"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section band cool" id="outlook">
+      <div class="wrap">
+        <header class="split reveal">
+          <div><p class="kicker">05 <span>/</span> Research outlook</p><h2>Human-to-humanoid <br>skill transfer.</h2></div>
+          <p>Follow the same shot from a first-person video to a reconstructed body and a Unitree G1. Kinematic retargeting maps the player’s reach and release to the humanoid’s joints.</p>
+        </header>
+        <figure id="g1-figure" class="figure reveal">
+          <header class="transfer-head"><h3>Human motion to Unitree G1</h3><button class="link" type="button" id="release">View ball release</button></header>
+          <div class="triple cap-labels"><span>Observed RGB</span><span>Reconstructed human motion</span><span>Retargeted Unitree G1</span></div>
+          <div id="g1-player"></div>
+          <figcaption class="g1-note"><span>Kinematic retargeting with <a href="https://github.com/YanjieZe/GMR" rel="noreferrer">GMR ↗</a></span><a href="#results" class="jump" id="return-shot">See this instant in the reconstruction ↑</a></figcaption>
+        </figure>
+        <p class="ending"><strong>Can human experience become a source of robot skills?</strong> We aim to help humanoids learn skills from motion captured in human video, then use predictive world models to anticipate people’s actions and adapt during interaction.</p>
+      </div>
+    </section>
   </main>
-  <script>
-    (() => {
-      const link = document.getElementById("preview-link");
-      const status = document.getElementById("status");
-      // Do not redirect again when visitors return with the Back button.
-      const attempted = history.state && history.state.huwmmGatewayAttempt;
-      const navigation = performance.getEntriesByType?.("navigation")?.[0];
-      if (attempted === link.href || navigation?.type === "back_forward") return;
-
-      status.textContent = "Opening the private research preview…";
-      let timer = null;
-      const remember = () => {
-        if (timer !== null) clearTimeout(timer);
-        try {
-          history.replaceState({ ...(history.state || {}), huwmmGatewayAttempt: link.href }, "");
-        } catch (_) { /* Manual link remains available. */ }
-        status.textContent = "Continue to the current private research preview.";
-      };
-      link.addEventListener("click", remember);
-      window.addEventListener("pagehide", () => clearTimeout(timer));
-      timer = window.setTimeout(() => {
-        remember();
-        window.location.assign(link.href);
-      }, 650);
-    })();
-  </script>
+  <footer class="footer"><div class="wrap"><a class="wordmark" href="#overview">HuWMM</a><a href="credits.html">Credits</a><span>Stanford University</span></div></footer>
 </body>
 </html>
